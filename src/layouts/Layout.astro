@@ -5,16 +5,26 @@
 import "../styles/global.css";
 import Encabezado from "../components/Encabezado.astro";
 import PiePagina from "../components/PiePagina.astro";
+import { sitio, redes } from "../datos/sitio";
 
 interface Props {
   title: string;
   description?: string;
 }
 
-const {
-  title,
-  description = "DISTRICT es una marca de streetwear masculino con prendas urbanas, modernas y cómodas para expresar tu estilo y personalidad.",
-} = Astro.props;
+const { title, description = sitio.descripcion } = Astro.props;
+
+const urlPagina = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : Astro.url.href;
+
+const datosMarca = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: sitio.nombre,
+  url: Astro.site?.href ?? urlPagina,
+  logo: Astro.site ? new URL("/favicon.svg", Astro.site).href : "/favicon.svg",
+  email: sitio.correo,
+  sameAs: redes.map((red) => red.href),
+};
 ---
 
 <!doctype html>
@@ -25,15 +35,10 @@ const {
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/jpeg" href="/Logo.jpeg" />
-    <link
-      rel="preload"
-      href="/fonts/Titulos.ttf"
-      as="font"
-      type="font/ttf"
-      crossorigin
-    />
+    <link rel="preload" href="/fonts/Titulos.ttf" as="font" type="font/ttf" crossorigin />
     <title>{title}</title>
-
+    <link rel="canonical" href={urlPagina} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(datosMarca)} />
     <!-- Activa el estado inicial de las animaciones antes de pintar la página -->
     <script is:inline>
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
