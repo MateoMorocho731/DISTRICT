@@ -13,8 +13,8 @@ interface Props {
 }
 
 const { title, description = sitio.descripcion } = Astro.props;
-
 const urlPagina = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : Astro.url.href;
+const imagenOG = new URL("/og.jpg", Astro.site ?? Astro.url).href;
 
 const datosMarca = {
   "@context": "https://schema.org",
@@ -40,6 +40,14 @@ const datosMarca = {
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content={sitio.nombre} />
     <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={sitio.nombre} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={urlPagina} />
+    <meta property="og:image" content={imagenOG} />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="preload" href="/fonts/Titulos.ttf" as="font" type="font/ttf" crossorigin />
     <meta name="google-site-verification" content="Xy7nR2kQpL4tV9mB1cZ8wE5sA3dF6gH0jK2lM4nP8qR" />
